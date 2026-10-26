@@ -31,9 +31,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Auth | JUVANTIA",
   description: "Secure Identity & Account Center for the Juvantia Ecosystem",
+  // The service sign A (style/brand/service-signs); a changed icon gets a new address.
   icons: {
-    icon: "/favicon_io/favicon.ico",
-    apple: "/favicon_io/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon_io/favicon.ico?v=20261026", type: "image/x-icon" },
+      { url: "/favicon_io/favicon-16x16.png?v=20261026", type: "image/png", sizes: "16x16" },
+      { url: "/favicon_io/favicon-32x32.png?v=20261026", type: "image/png", sizes: "32x32" },
+    ],
+    apple: { url: "/favicon_io/apple-touch-icon.png?v=20261026", sizes: "180x180" },
   },
   manifest: "/favicon_io/site.webmanifest",
 };
