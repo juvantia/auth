@@ -41,6 +41,7 @@
 | `/api/auth/*` | SuperTokens methods | Public / Session | Email OTP login, session refresh, logout, SuperTokens core protocol. |
 | `/api/user/profile` | `GET` | Session required | Reads citizen profile and verified smart account address (`wallet_bindings`). Returns `needsOnboarding: true` if name is unset; an absent active smart account is valid. |
 | `/api/user/profile` | `POST` | Session required | Strict DTO: `name` (the callsign, 1-32 chars), `status_description?`, `active_phalera_id?`. Any unauthorized fields, wallet, password, or role fields are rejected with a validation error. Legacy `username` and `avatar_url` are completely removed. |
+| `/api/waitlist`, `/confirm`, `/leave` | `POST` | Public, reached through `api.juvantia.org/v1/waitlist*` | The site's waitlist: one email, double opt-in by letter, one-click leave. Answers never tell whether an address is known; addresses and keys never reach a log. Letters share the login codes' mailbox, so they keep to `WAITLIST_LETTERS_PER_DAY` (default 10); the rest wait in the queue. |
 
 ---
 
@@ -53,6 +54,8 @@ Profile descriptions are authored only by the citizen. Missing descriptions rema
 - `juvantia` database:
   - `users` table: public citizen profiles (`supertokens_id`, `email`, `name`, `status`, `status_description`, `smart_wallet_address` as read-side compatibility). Legacy `username` and `avatar_url` columns are permanently dropped.
   - `wallet_bindings` table: source of truth for the smart account address (`state = 'active'`, `chain_id = BLOCKCHAIN_CHAIN_ID`).
+  - `waitlist` table: owned by `auth` (`src/lib/waitlist/store.ts`), created on first use. An address not confirmed within 7 days is deleted by the clock in `src/instrumentation.ts`; the site's Privacy Policy promises the same term, so change both together.
+  - Never call `initDb()` as it stands: nothing does today, and it drops an `assets` table in the shared database.
 
 ---
 
