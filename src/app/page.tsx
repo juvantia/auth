@@ -14,6 +14,7 @@ import ProfileCard, { UserProfile } from '@/components/auth/ProfileCard';
 import SignInMethodCard from '@/components/auth/SignInMethodCard';
 import PhaleraCard from '@/components/auth/PhaleraCard';
 import StatusDescriptionCard from '@/components/auth/StatusDescriptionCard';
+import ConnectedClientsCard, { type ConnectedClientSession } from '@/components/auth/ConnectedClientsCard';
 import type { PhaleraSlot } from '@/contracts/phalera';
 import { webReturnTarget } from '@/lib/web-return';
 
@@ -40,6 +41,35 @@ function Dashboard() {
   // Phalera state
   const [phaleraSlots, setPhaleraSlots] = useState<Array<PhaleraSlot | null>>([]);
   const [isPhaleraLoading, setIsPhaleraLoading] = useState(false);
+  const [connectedSessions, setConnectedSessions] = useState<ConnectedClientSession[]>([]);
+
+  const fetchConnectedSessions = async () => {
+    try {
+      const res = await fetch('/api/oauth/sessions', { credentials: 'include' });
+      if (res.ok) {
+        const body = await res.json();
+        if (body?.success && Array.isArray(body.data?.sessions)) {
+          setConnectedSessions(body.data.sessions);
+        }
+      }
+    } catch (err) {
+      console.error('Failed to fetch connected client sessions', err);
+    }
+  };
+
+  const handleRevokeConnectedSession = async (sessionHandle: string) => {
+    const res = await fetch('/api/oauth/revoke', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ sessionHandle }),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body?.error?.message || 'Unable to revoke client session.');
+    }
+    setConnectedSessions((prev) => prev.filter((item) => item.sessionHandle !== sessionHandle));
+  };
 
   const fetchPhaleraSlots = async () => {
     try {
@@ -77,6 +107,7 @@ function Dashboard() {
             } else {
               setProfile(data);
               void fetchPhaleraSlots();
+              void fetchConnectedSessions();
             }
           }
         } catch (err) {
@@ -350,6 +381,10 @@ function Dashboard() {
             onEdit={() => setEditing('status')}
             onClose={() => setEditing(null)}
             onUpdateDesc={handleUpdateDesc}
+          />
+          <ConnectedClientsCard
+            sessions={connectedSessions}
+            onRevoke={handleRevokeConnectedSession}
           />
           {/* The sign-in method comes from outside Civitas, so it lies last, beyond the border. */}
           <SignInMethodCard email={profile.email} />

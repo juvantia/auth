@@ -353,3 +353,86 @@
   overflow-wrap: anywhere;
   color: var(--vt-ink);
 }
+
+/* ---------- OAuth consent, device verification & connected clients ---------- */
+.vt-oauth-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vt-oauth-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vt-oauth-item-title {
+  font: 600 13px/1.3 var(--vt-grotesk);
+  color: #ffffff;
+}
+
+.vt-oauth-item-desc {
+  margin: 0;
+  font: 500 12.5px/1.45 var(--vt-grotesk);
+  color: var(--vt-ink-2);
+}
+
+.vt-oauth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vt-oauth-secondary {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.vt-oauth-client-name {
+  margin: 0;
+  font: 600 24px/1.15 var(--vt-barlow);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.vt-oauth-code {
+  margin: 0;
+  font: 600 28px/1.1 var(--vt-barlow);
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  color: var(--vt-cyan);
+}
+
+.vt-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vt-session-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vt-session-name {
+  overflow: hidden;
+  font: 600 14px/1.25 var(--vt-grotesk);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #ffffff;
+}
+
+.vt-session-meta {
+  font: 500 11.5px/1.3 var(--vt-grotesk);
+  color: var(--vt-ink-3);
+}
