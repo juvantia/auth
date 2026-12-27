@@ -29,7 +29,8 @@
 ## 2. Client Session Contract
 
 - **Web clients**: use cross-domain SuperTokens cookies on `.juvantia.org`.
-- **Native mobile client (`Juvantia Citizen`)**: uses header-based token transmission (`st-auth-mode: header`, headers `st-access-token`, `st-refresh-token`, `anti-csrf`).
+- **Native mobile client (`Juvantia Citizen`)**: uses header-based token transmission (`st-auth-mode: header`). SuperTokens answers with `st-access-token` and `st-refresh-token`, but reads either token from `Authorization: Bearer` only; a refresh that carries its token in `st-refresh-token` is refused with 401.
+- **Lifetime**: an access token lives one hour. A refresh token lives ten years from its last use (`REFRESH_TOKEN_VALIDITY` of the `supertokens` container, for every Juvantia client), so a session ends when the citizen signs out or it is revoked.
 - Routing of external citizen traffic directly to `auth` is permitted ONLY for the authorization protocol `/api/auth/*`. All other mobile application operations MUST go through the API Gateway [`api.juvantia.org/v1`](../api).
 
 ---

@@ -31,6 +31,8 @@ services:
       POSTGRESQL_HOST: ${POSTGRESQL_HOST:-postgres-shared}
       POSTGRESQL_PORT: 5432
       POSTGRESQL_DATABASE_NAME: ${POSTGRESQL_DATABASE_NAME:-supertokens}
+      # A citizen stays signed in until they sign out: ten years, in minutes, counted anew at every refresh.
+      REFRESH_TOKEN_VALIDITY: "5256000"
     networks:
       - juvantia-network
     restart: always
